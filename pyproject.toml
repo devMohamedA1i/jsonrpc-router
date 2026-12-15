@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "net-jsonrpc-router"
+version = "0.1.0"
+description = "JSON-RPC 2.0 batch router."
+readme = "README.md"
+keywords = ["python", "networking", "json-rpc", "rpc", "protocol-parsing", "api", "dispatch"]
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Mohamed Ali" }]
+dependencies = [
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.7",
+]
+
+[project.scripts]
+net-jsonrpc-router = "net_jsonrpc_router.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/net_jsonrpc_router"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
